@@ -1,0 +1,2964 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Portfolio Nhiếp Ảnh</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@300;400;500;600&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #F9F7F3;
+      --bg-soft: #F2EEE7;
+      --surface: #FFFFFF;
+      --ink: #262320;
+      --muted: #766D64;
+      --muted-light: #9E958C;
+      --accent: #8C7762;
+      --accent-dark: #6E5C4A;
+      --line: #E5DFD6;
+      --danger: #A64B43;
+      --danger-bg: #FBF1F0;
+      --ok: #4E725A;
+      --ok-bg: #EFF5F0;
+      --warn: #946A28;
+      --warn-bg: #FBF5E8;
+      --radius: 10px;
+      --radius-sm: 6px;
+      --serif: 'Cormorant Garamond', Georgia, 'Times New Roman', serif;
+      --sans: 'Be Vietnam Pro', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      --shadow-sm: 0 2px 10px rgba(38, 35, 32, 0.04);
+      --shadow-md: 0 12px 36px rgba(38, 35, 32, 0.08);
+      --shadow-lg: 0 24px 60px rgba(24, 21, 18, 0.22);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: var(--sans);
+      font-size: 14px;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+      min-height: 100vh;
+    }
+
+    button, input, select, textarea {
+      font-family: inherit;
+      font-size: inherit;
+      color: inherit;
+    }
+
+    button {
+      cursor: pointer;
+      border: none;
+      background: none;
+      padding: 0;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    /* ---------- Subtle Scrollbars ---------- */
+    ::-webkit-scrollbar {
+      width: 7px;
+      height: 7px;
+    }
+    ::-webkit-scrollbar-track {
+      background: transparent;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #D5CEC4;
+      border-radius: 99px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #BFB5A7;
+    }
+
+    /* ---------- Lock Screen ---------- */
+    .lock-screen {
+      position: fixed;
+      inset: 0;
+      z-index: 60;
+      background: var(--bg);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+    }
+
+    .lock-card {
+      width: 100%;
+      max-width: 400px;
+      text-align: center;
+      padding: 44px 36px 36px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      box-shadow: var(--shadow-md);
+      animation: fadeUp 0.45s ease both;
+    }
+
+    .lock-emblem {
+      width: 44px;
+      height: 44px;
+      margin: 0 auto 18px;
+      border-radius: 50%;
+      border: 1px solid var(--line);
+      background: var(--bg);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--accent);
+    }
+
+    .lock-brand {
+      font-family: var(--serif);
+      font-size: 32px;
+      font-weight: 500;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      margin: 0;
+      line-height: 1.15;
+      color: var(--ink);
+    }
+
+    .lock-sub {
+      font-size: 10.5px;
+      letter-spacing: 0.24em;
+      text-transform: uppercase;
+      color: var(--muted-light);
+      margin: 6px 0 24px;
+    }
+
+    .lock-desc {
+      font-size: 13px;
+      color: var(--muted);
+      margin: 0 0 22px;
+      line-height: 1.6;
+    }
+
+    .lock-form {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .lock-input {
+      width: 100%;
+      padding: 12px 14px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius-sm);
+      background: var(--bg);
+      text-align: center;
+      letter-spacing: 0.12em;
+      font-size: 14px;
+      outline: none;
+      transition: border-color 0.2s, background 0.2s;
+    }
+
+    .lock-input:focus {
+      border-color: var(--accent);
+      background: var(--surface);
+    }
+
+    .lock-error {
+      font-size: 12px;
+      color: var(--danger);
+      min-height: 18px;
+      margin-top: 2px;
+    }
+
+    .lock-owner-link {
+      margin-top: 22px;
+      padding-top: 16px;
+      border-top: 1px solid var(--line);
+      font-size: 12px;
+      color: var(--muted-light);
+    }
+
+    .lock-owner-link button {
+      color: var(--accent);
+      text-decoration: underline;
+      text-underline-offset: 3px;
+      font-size: 12px;
+      transition: color 0.2s;
+    }
+
+    .lock-owner-link button:hover {
+      color: var(--ink);
+    }
+
+    /* ---------- Buttons ---------- */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      padding: 10px 18px;
+      border-radius: var(--radius-sm);
+      font-size: 13px;
+      font-weight: 500;
+      transition: all 0.2s ease;
+      white-space: nowrap;
+    }
+
+    .btn-primary {
+      background: var(--ink);
+      color: #F9F7F3;
+    }
+
+    .btn-primary:hover {
+      background: var(--accent-dark);
+    }
+
+    .btn-accent {
+      background: var(--accent);
+      color: #FFFFFF;
+    }
+
+    .btn-accent:hover {
+      background: var(--accent-dark);
+    }
+
+    .btn-outline {
+      border: 1px solid var(--line);
+      background: var(--surface);
+      color: var(--ink);
+    }
+
+    .btn-outline:hover {
+      border-color: var(--accent);
+      background: var(--bg-soft);
+    }
+
+    .btn-ghost {
+      color: var(--muted);
+      padding: 8px 12px;
+      border-radius: var(--radius-sm);
+    }
+
+    .btn-ghost:hover {
+      background: var(--bg-soft);
+      color: var(--ink);
+    }
+
+    .btn-danger-outline {
+      border: 1px solid #E8C7C4;
+      background: var(--surface);
+      color: var(--danger);
+    }
+
+    .btn-danger-outline:hover {
+      background: var(--danger-bg);
+    }
+
+    .btn-sm {
+      padding: 6px 11px;
+      font-size: 12px;
+      gap: 5px;
+    }
+
+    .btn-block {
+      width: 100%;
+    }
+
+    .icon-btn {
+      width: 30px;
+      height: 30px;
+      border-radius: var(--radius-sm);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--muted);
+      border: 1px solid transparent;
+      transition: all 0.15s;
+    }
+
+    .icon-btn:hover {
+      background: var(--bg-soft);
+      color: var(--ink);
+      border-color: var(--line);
+    }
+
+    .icon-btn.danger:hover {
+      background: var(--danger-bg);
+      color: var(--danger);
+      border-color: #E8C7C4;
+    }
+
+    /* ---------- Header ---------- */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      background: rgba(249, 247, 243, 0.92);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(229, 223, 214, 0.75);
+    }
+
+    .header-inner {
+      max-width: 1320px;
+      margin: 0 auto;
+      padding: 18px 28px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .brand-group {
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+    }
+
+    .brand-title {
+      font-family: var(--serif);
+      font-size: 26px;
+      font-weight: 500;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      line-height: 1.1;
+      margin: 0;
+      color: var(--ink);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .brand-sub {
+      font-size: 10px;
+      letter-spacing: 0.24em;
+      text-transform: uppercase;
+      color: var(--muted-light);
+      margin-top: 3px;
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 11px;
+      color: var(--muted);
+      padding: 5px 10px;
+      border-radius: 99px;
+      background: var(--bg-soft);
+      border: 1px solid var(--line);
+    }
+
+    .status-pill.is-draft {
+      color: var(--warn);
+      background: var(--warn-bg);
+      border-color: #EEDBB5;
+      cursor: pointer;
+    }
+
+    /* ---------- Intro & Filters ---------- */
+    .portfolio-container {
+      max-width: 1320px;
+      margin: 0 auto;
+      padding: 40px 28px 80px;
+    }
+
+    .intro-block {
+      text-align: center;
+      max-width: 600px;
+      margin: 0 auto 32px;
+    }
+
+    .intro-tagline {
+      font-family: var(--serif);
+      font-size: 22px;
+      font-style: italic;
+      font-weight: 400;
+      color: var(--muted);
+      margin: 0;
+      line-height: 1.5;
+    }
+
+    .filter-bar {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 6px 8px;
+      margin-bottom: 38px;
+    }
+
+    .filter-chip {
+      padding: 7px 16px;
+      border-radius: 99px;
+      font-size: 12.5px;
+      font-weight: 400;
+      letter-spacing: 0.04em;
+      color: var(--muted);
+      border: 1px solid transparent;
+      transition: all 0.2s ease;
+    }
+
+    .filter-chip:hover {
+      color: var(--ink);
+      background: var(--bg-soft);
+    }
+
+    .filter-chip.active {
+      color: var(--ink);
+      background: var(--surface);
+      border-color: var(--line);
+      font-weight: 500;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .filter-count {
+      font-size: 10.5px;
+      color: var(--muted-light);
+      margin-left: 4px;
+    }
+
+    /* ---------- Masonry Gallery ---------- */
+    .masonry-grid {
+      column-count: 3;
+      column-gap: 24px;
+    }
+
+    .masonry-grid.cols-2 {
+      column-count: 2;
+      column-gap: 28px;
+    }
+
+    .photo-card {
+      break-inside: avoid;
+      margin-bottom: 24px;
+      position: relative;
+      border-radius: 6px;
+      overflow: hidden;
+      background: var(--bg-soft);
+      cursor: zoom-in;
+      animation: fadeUp 0.45s ease both;
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s ease;
+    }
+
+    .photo-card:hover {
+      box-shadow: 0 14px 30px rgba(38, 35, 32, 0.09);
+    }
+
+    .photo-card img {
+      width: 100%;
+      height: auto;
+      display: block;
+      transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+      user-select: none;
+      -webkit-user-drag: none;
+    }
+
+    .photo-card:hover img {
+      transform: scale(1.028);
+    }
+
+    .photo-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, rgba(28, 25, 22, 0.72) 0%, rgba(28, 25, 22, 0.14) 36%, transparent 60%);
+      opacity: 0;
+      transition: opacity 0.3s ease;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      padding: 20px 20px 18px;
+      color: #FAF8F5;
+      pointer-events: none;
+    }
+
+    .photo-card:hover .photo-overlay {
+      opacity: 1;
+    }
+
+    .photo-overlay-cat {
+      font-size: 10px;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: rgba(250, 248, 245, 0.78);
+      margin-bottom: 4px;
+    }
+
+    .photo-overlay-title {
+      font-family: var(--serif);
+      font-size: 20px;
+      font-weight: 500;
+      line-height: 1.25;
+      margin: 0;
+    }
+
+    .photo-overlay-note {
+      font-size: 11.5px;
+      color: rgba(250, 248, 245, 0.75);
+      margin-top: 3px;
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 80px 24px;
+      color: var(--muted);
+      border: 1px dashed var(--line);
+      border-radius: var(--radius);
+      background: rgba(255, 255, 255, 0.45);
+    }
+
+    .empty-state p {
+      margin: 8px 0 18px;
+      font-size: 13.5px;
+    }
+
+    /* ---------- Footer ---------- */
+    .site-footer {
+      border-top: 1px solid var(--line);
+      padding: 28px 28px 36px;
+      text-align: center;
+      color: var(--muted-light);
+      font-size: 12px;
+      letter-spacing: 0.03em;
+    }
+
+    .footer-brand {
+      font-family: var(--serif);
+      font-size: 15px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 6px;
+    }
+
+    /* ---------- Lightbox ---------- */
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      z-index: 80;
+      background: rgba(25, 23, 21, 0.96);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 24px 20px;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.25s ease;
+    }
+
+    .lightbox.open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .lightbox-top {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      padding: 18px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      color: rgba(249, 247, 243, 0.78);
+      font-size: 12px;
+      letter-spacing: 0.12em;
+    }
+
+    .lb-btn {
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: rgba(249, 247, 243, 0.85);
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      transition: all 0.2s ease;
+    }
+
+    .lb-btn:hover {
+      background: rgba(255, 255, 255, 0.16);
+      color: #FFFFFF;
+    }
+
+    .lb-nav {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      z-index: 2;
+    }
+
+    .lb-prev { left: 22px; }
+    .lb-next { right: 22px; }
+
+    .lb-stage {
+      max-width: min(90vw, 1180px);
+      max-height: 76vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .lb-stage img {
+      max-width: 100%;
+      max-height: 76vh;
+      object-fit: contain;
+      border-radius: 3px;
+      box-shadow: var(--shadow-lg);
+      user-select: none;
+      -webkit-user-drag: none;
+    }
+
+    .lb-caption {
+      position: absolute;
+      bottom: 20px;
+      left: 24px;
+      right: 24px;
+      text-align: center;
+      color: #F4F0EA;
+      pointer-events: none;
+    }
+
+    .lb-cat {
+      font-size: 10px;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: rgba(244, 240, 234, 0.58);
+      margin-bottom: 3px;
+    }
+
+    .lb-title {
+      font-family: var(--serif);
+      font-size: 22px;
+      font-weight: 400;
+      margin: 0;
+    }
+
+    .lb-note {
+      font-size: 12px;
+      color: rgba(244, 240, 234, 0.65);
+      margin-top: 2px;
+    }
+
+    /* ---------- Admin Drawer ---------- */
+    .drawer-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 70;
+      background: rgba(31, 28, 25, 0.36);
+      backdrop-filter: blur(2px);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.25s ease;
+    }
+
+    .drawer-backdrop.open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .admin-drawer {
+      position: fixed;
+      top: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 75;
+      width: min(100vw, 480px);
+      background: var(--bg);
+      border-left: 1px solid var(--line);
+      box-shadow: -12px 0 40px rgba(38, 35, 32, 0.14);
+      display: flex;
+      flex-direction: column;
+      transform: translateX(100%);
+      transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .admin-drawer.open {
+      transform: translateX(0);
+    }
+
+    .drawer-head {
+      padding: 18px 22px;
+      background: var(--surface);
+      border-bottom: 1px solid var(--line);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .drawer-head h2 {
+      font-family: var(--serif);
+      font-size: 22px;
+      font-weight: 500;
+      margin: 0;
+      letter-spacing: 0.04em;
+    }
+
+    .drawer-tabs {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      background: var(--surface);
+      border-bottom: 1px solid var(--line);
+      padding: 0 12px;
+    }
+
+    .drawer-tab {
+      padding: 11px 6px;
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--muted);
+      border-bottom: 2px solid transparent;
+      transition: all 0.2s;
+      text-align: center;
+    }
+
+    .drawer-tab:hover {
+      color: var(--ink);
+    }
+
+    .drawer-tab.active {
+      color: var(--ink);
+      border-bottom-color: var(--accent);
+    }
+
+    .drawer-body {
+      flex: 1;
+      overflow-y: auto;
+      padding: 20px 22px 28px;
+    }
+
+    .drawer-foot {
+      padding: 14px 22px;
+      background: var(--surface);
+      border-top: 1px solid var(--line);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .foot-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 11.5px;
+      color: var(--muted);
+    }
+
+    /* ---------- Admin Controls ---------- */
+    .panel-section {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 16px;
+      margin-bottom: 16px;
+    }
+
+    .panel-title {
+      font-size: 11.5px;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin: 0 0 12px;
+    }
+
+    .field {
+      margin-bottom: 13px;
+    }
+
+    .field:last-child {
+      margin-bottom: 0;
+    }
+
+    .field label {
+      display: block;
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--ink);
+      margin-bottom: 5px;
+    }
+
+    .field-hint {
+      font-size: 11px;
+      color: var(--muted-light);
+      margin-top: 4px;
+      line-height: 1.45;
+    }
+
+    .input, .select, .textarea {
+      width: 100%;
+      padding: 9px 11px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius-sm);
+      background: var(--bg);
+      font-size: 13px;
+      outline: none;
+      transition: border-color 0.2s, background 0.2s;
+    }
+
+    .input:focus, .select:focus, .textarea:focus {
+      border-color: var(--accent);
+      background: var(--surface);
+    }
+
+    .row-inline {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .row-inline .input {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .switch-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      padding: 10px 0;
+      border-bottom: 1px solid var(--bg-soft);
+    }
+
+    .switch-row:last-child {
+      border-bottom: none;
+      padding-bottom: 0;
+    }
+
+    .switch-label strong {
+      display: block;
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--ink);
+    }
+
+    .switch-label span {
+      display: block;
+      font-size: 11.5px;
+      color: var(--muted-light);
+      margin-top: 1px;
+    }
+
+    .toggle {
+      position: relative;
+      width: 40px;
+      height: 22px;
+      flex-shrink: 0;
+      display: inline-block;
+    }
+
+    .toggle input {
+      opacity: 0;
+      width: 0;
+      height: 0;
+    }
+
+    .toggle-slider {
+      position: absolute;
+      inset: 0;
+      cursor: pointer;
+      background: #D8D1C7;
+      border-radius: 99px;
+      transition: background 0.2s;
+    }
+
+    .toggle-slider::before {
+      content: '';
+      position: absolute;
+      width: 16px;
+      height: 16px;
+      left: 3px;
+      top: 3px;
+      background: #FFFFFF;
+      border-radius: 50%;
+      transition: transform 0.2s ease;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.14);
+    }
+
+    .toggle input:checked + .toggle-slider {
+      background: var(--accent);
+    }
+
+    .toggle input:checked + .toggle-slider::before {
+      transform: translateX(18px);
+    }
+
+    /* Upload Dropzone */
+    .dropzone {
+      border: 1.5px dashed #CEC5B8;
+      border-radius: var(--radius);
+      padding: 24px 16px;
+      text-align: center;
+      background: var(--bg);
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .dropzone:hover, .dropzone.dragover {
+      border-color: var(--accent);
+      background: var(--bg-soft);
+    }
+
+    .dropzone-icon {
+      color: var(--accent);
+      margin-bottom: 6px;
+    }
+
+    .dropzone strong {
+      display: block;
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--ink);
+    }
+
+    .dropzone span {
+      display: block;
+      font-size: 11.5px;
+      color: var(--muted-light);
+      margin-top: 3px;
+    }
+
+    .upload-progress {
+      margin-top: 10px;
+      padding: 8px 12px;
+      border-radius: var(--radius-sm);
+      background: var(--ok-bg);
+      color: var(--ok);
+      font-size: 12px;
+    }
+
+    /* Admin Photo Item */
+    .admin-photo-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .admin-photo-item {
+      display: flex;
+      gap: 10px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-sm);
+      padding: 9px;
+      align-items: flex-start;
+    }
+
+    .admin-thumb {
+      width: 62px;
+      height: 76px;
+      object-fit: cover;
+      border-radius: 4px;
+      background: var(--bg-soft);
+      flex-shrink: 0;
+    }
+
+    .admin-photo-fields {
+      flex: 1;
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .admin-photo-fields .input,
+    .admin-photo-fields .select {
+      padding: 5px 8px;
+      font-size: 12px;
+    }
+
+    .admin-photo-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 5px;
+    }
+
+    .admin-photo-actions {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      flex-shrink: 0;
+    }
+
+    /* Category Item */
+    .cat-list {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      margin-bottom: 12px;
+    }
+
+    .cat-item {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 8px;
+      background: var(--bg);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-sm);
+    }
+
+    .cat-item input {
+      flex: 1;
+      min-width: 0;
+      background: transparent;
+      border: none;
+      outline: none;
+      font-size: 13px;
+      padding: 2px 4px;
+    }
+
+    .cat-item-count {
+      font-size: 11px;
+      color: var(--muted-light);
+      padding: 0 4px;
+    }
+
+    /* Callouts */
+    .callout {
+      padding: 11px 13px;
+      border-radius: var(--radius-sm);
+      font-size: 12px;
+      line-height: 1.5;
+      margin-bottom: 14px;
+    }
+
+    .callout-warn {
+      background: var(--warn-bg);
+      border: 1px solid #EEDBB5;
+      color: var(--warn);
+    }
+
+    .callout-ok {
+      background: var(--ok-bg);
+      border: 1px solid #C8DEC9;
+      color: var(--ok);
+    }
+
+    .callout-neutral {
+      background: var(--bg-soft);
+      border: 1px solid var(--line);
+      color: var(--muted);
+    }
+
+    .steps-list {
+      margin: 0;
+      padding-left: 18px;
+      font-size: 12.5px;
+      color: var(--muted);
+      line-height: 1.65;
+    }
+
+    .steps-list li {
+      margin-bottom: 6px;
+    }
+
+    .steps-list strong {
+      color: var(--ink);
+      font-weight: 500;
+    }
+
+    .share-link-box {
+      background: var(--bg);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-sm);
+      padding: 9px 11px;
+      font-size: 11.5px;
+      color: var(--ink);
+      word-break: break-all;
+      margin-bottom: 8px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    }
+
+    .draft-badge-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      background: var(--warn-bg);
+      border-bottom: 1px solid #EEDBB5;
+      padding: 9px 22px;
+      font-size: 11.5px;
+      color: var(--warn);
+    }
+
+    /* ---------- Modals & Toasts ---------- */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 95;
+      background: rgba(28, 25, 22, 0.45);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .modal-card {
+      width: 100%;
+      max-width: 380px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 24px;
+      box-shadow: var(--shadow-lg);
+      animation: fadeUp 0.2s ease both;
+    }
+
+    .modal-card h3 {
+      font-family: var(--serif);
+      font-size: 22px;
+      font-weight: 500;
+      margin: 0 0 8px;
+    }
+
+    .modal-card p {
+      font-size: 13px;
+      color: var(--muted);
+      margin: 0 0 18px;
+      line-height: 1.55;
+    }
+
+    .modal-actions {
+      display: flex;
+      justify-content: flex-end;
+      gap: 8px;
+      margin-top: 16px;
+    }
+
+    .toast-wrap {
+      position: fixed;
+      bottom: 24px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 110;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      pointer-events: none;
+      max-width: calc(100vw - 32px);
+    }
+
+    .toast {
+      background: #262320;
+      color: #FAF8F5;
+      padding: 10px 18px;
+      border-radius: 99px;
+      font-size: 12.5px;
+      box-shadow: 0 10px 26px rgba(24, 21, 18, 0.24);
+      animation: fadeUp 0.25s ease both;
+      text-align: center;
+    }
+
+    .toast.is-error {
+      background: var(--danger);
+    }
+
+    .toast.is-ok {
+      background: var(--ok);
+    }
+
+    /* ---------- Animations ---------- */
+    @keyframes fadeUp {
+      from {
+        opacity: 0;
+        transform: translateY(10px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* ---------- Responsive ---------- */
+    @media (max-width: 1024px) {
+      .masonry-grid, .masonry-grid.cols-2 {
+        column-count: 2;
+        column-gap: 18px;
+      }
+      .photo-card {
+        margin-bottom: 18px;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .header-inner {
+        padding: 14px 18px;
+      }
+      .brand-title {
+        font-size: 21px;
+        letter-spacing: 0.12em;
+      }
+      .status-pill.desktop-only {
+        display: none;
+      }
+      .portfolio-container {
+        padding: 26px 16px 60px;
+      }
+      .intro-tagline {
+        font-size: 18px;
+      }
+      .filter-bar {
+        justify-content: flex-start;
+        flex-wrap: nowrap;
+        overflow-x: auto;
+        padding-bottom: 6px;
+        margin-bottom: 24px;
+        scrollbar-width: none;
+      }
+      .filter-bar::-webkit-scrollbar {
+        display: none;
+      }
+      .masonry-grid, .masonry-grid.cols-2 {
+        column-count: 1;
+      }
+      .photo-card {
+        margin-bottom: 16px;
+      }
+      .photo-overlay {
+        opacity: 1;
+        background: linear-gradient(to top, rgba(28, 25, 22, 0.56) 0%, transparent 45%);
+      }
+      .lb-nav {
+        top: auto;
+        bottom: 92px;
+        transform: none;
+      }
+      .lb-prev { left: 20px; }
+      .lb-next { right: 20px; }
+      .lb-stage {
+        max-height: 64vh;
+      }
+      .lb-stage img {
+        max-height: 64vh;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- ========== LOCK SCREEN ========== -->
+  <div id="lock-screen" class="lock-screen hidden" aria-modal="true" role="dialog">
+    <div class="lock-card">
+      <div class="lock-emblem" aria-hidden="true">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="4" y="11" width="16" height="9" rx="2"></rect>
+          <path d="M8 11V7a4 4 0 0 1 8 0v4"></path>
+        </svg>
+      </div>
+      <h1 id="lock-brand-name" class="lock-brand">MINH ANH</h1>
+      <div id="lock-brand-sub" class="lock-sub">PHOTOGRAPHY PORTFOLIO</div>
+      <p class="lock-desc">Không gian xem ảnh riêng tư. Vui lòng truy cập bằng đường dẫn được gửi hoặc nhập mã xem.</p>
+      <form id="lock-form" class="lock-form" autocomplete="off">
+        <input id="lock-key-input" class="lock-input" type="password" placeholder="Nhập mã truy cập..." autocomplete="off" />
+        <button type="submit" class="btn btn-primary btn-block">Mở Portfolio</button>
+        <div id="lock-error" class="lock-error"></div>
+      </form>
+      <div id="lock-owner-wrap" class="lock-owner-link hidden">
+        Bạn là chủ trang? <button type="button" id="lock-open-admin">Mở Quản trị</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========== MAIN APP ========== -->
+  <div id="main-app" class="hidden">
+    <header class="site-header">
+      <div class="header-inner">
+        <div class="brand-group">
+          <h1 id="header-brand-name" class="brand-title">MINH ANH</h1>
+          <div id="header-brand-sub" class="brand-sub">PHOTOGRAPHY PORTFOLIO</div>
+        </div>
+        <div class="header-actions">
+          <span id="header-lock-pill" class="status-pill desktop-only hidden">
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="4" y="11" width="16" height="9" rx="2"></rect>
+              <path d="M8 11V7a4 4 0 0 1 8 0v4"></path>
+            </svg>
+            <span>Link riêng tư</span>
+          </span>
+          <button id="header-draft-pill" type="button" class="status-pill is-draft desktop-only hidden" title="Bấm để mở mục Lưu & Xuất bản">
+            <span>● Bản nháp chưa xuất</span>
+          </button>
+          <button id="open-admin-btn" type="button" class="btn btn-outline btn-sm hidden">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+              <line x1="4" y1="6" x2="20" y2="6"></line>
+              <line x1="4" y1="12" x2="20" y2="12"></line>
+              <line x1="4" y1="18" x2="20" y2="18"></line>
+              <circle cx="9" cy="6" r="2" fill="currentColor" stroke="none"></circle>
+              <circle cx="15" cy="12" r="2" fill="currentColor" stroke="none"></circle>
+              <circle cx="10" cy="18" r="2" fill="currentColor" stroke="none"></circle>
+            </svg>
+            <span>Quản trị</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main class="portfolio-container">
+      <div id="intro-block" class="intro-block">
+        <p id="intro-tagline" class="intro-tagline"></p>
+      </div>
+
+      <nav id="category-filters" class="filter-bar" aria-label="Danh mục ảnh"></nav>
+
+      <section id="gallery-grid" class="masonry-grid" aria-label="Bộ sưu tập ảnh"></section>
+    </main>
+
+    <footer class="site-footer">
+      <div id="footer-brand" class="footer-brand"></div>
+      <div id="footer-note"></div>
+    </footer>
+  </div>
+
+  <!-- ========== LIGHTBOX ========== -->
+  <div id="lightbox" class="lightbox" role="dialog" aria-modal="true" aria-label="Xem ảnh phóng to">
+    <div class="lightbox-top">
+      <span id="lb-counter">1 / 1</span>
+      <button id="lb-close" type="button" class="lb-btn" aria-label="Đóng">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+          <path d="M18 6L6 18M6 6l12 12"></path>
+        </svg>
+      </button>
+    </div>
+    <button id="lb-prev" type="button" class="lb-btn lb-nav lb-prev" aria-label="Ảnh trước">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+        <polyline points="15 18 9 12 15 6"></polyline>
+      </svg>
+    </button>
+    <div id="lb-stage" class="lb-stage">
+      <img id="lb-img" src="" alt="" />
+    </div>
+    <button id="lb-next" type="button" class="lb-btn lb-nav lb-next" aria-label="Ảnh sau">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+        <polyline points="9 18 15 12 9 6"></polyline>
+      </svg>
+    </button>
+    <div class="lb-caption">
+      <div id="lb-cat" class="lb-cat"></div>
+      <h3 id="lb-title" class="lb-title"></h3>
+      <div id="lb-note" class="lb-note"></div>
+    </div>
+  </div>
+
+  <!-- ========== ADMIN DRAWER ========== -->
+  <div id="drawer-backdrop" class="drawer-backdrop"></div>
+  <aside id="admin-drawer" class="admin-drawer" aria-label="Quản trị Portfolio">
+    <div class="drawer-head">
+      <h2>Quản trị Portfolio</h2>
+      <button id="close-admin-btn" type="button" class="icon-btn" aria-label="Đóng quản trị">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+          <path d="M18 6L6 18M6 6l12 12"></path>
+        </svg>
+      </button>
+    </div>
+
+    <div id="drawer-draft-bar" class="draft-badge-bar hidden">
+      <span>Bạn có thay đổi chưa xuất vào file <strong>index.html</strong>.</span>
+      <button type="button" id="quick-export-from-bar" class="btn btn-accent btn-sm">Xuất file</button>
+    </div>
+
+    <div class="drawer-tabs" role="tablist">
+      <button type="button" class="drawer-tab active" data-tab="photos">Ảnh</button>
+      <button type="button" class="drawer-tab" data-tab="categories">Danh mục</button>
+      <button type="button" class="drawer-tab" data-tab="security">Khóa & Tên</button>
+      <button type="button" class="drawer-tab" data-tab="export">Lưu file</button>
+    </div>
+
+    <div class="drawer-body">
+      <!-- Tab 1: Photos -->
+      <div id="tab-photos" class="tab-pane">
+        <div class="panel-section">
+          <div class="panel-title">Tải ảnh từ máy tính</div>
+          <div id="dropzone" class="dropzone" tabindex="0" role="button" aria-label="Chọn hoặc kéo thả ảnh">
+            <div class="dropzone-icon">
+              <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                <polyline points="17 8 12 3 7 8"></polyline>
+                <line x1="12" y1="3" x2="12" y2="15"></line>
+              </svg>
+            </div>
+            <strong>Kéo thả hoặc nhấn để chọn ảnh</strong>
+            <span>Hỗ trợ chọn nhiều ảnh JPG, PNG, WebP · Tự động nén nhẹ để tải nhanh</span>
+            <input id="file-input" type="file" accept="image/*" multiple class="hidden" />
+          </div>
+          <div class="field" style="margin-top: 12px;">
+            <label for="compress-preset">Mức tối ưu ảnh khi tải lên</label>
+            <select id="compress-preset" class="select">
+              <option value="light">Nhẹ (1000px · hợp với 30+ ảnh trong 1 file)</option>
+              <option value="balanced">Cân bằng (1400px · rõ nét &amp; gọn nhẹ, khuyên dùng)</option>
+              <option value="high">Nét cao (1920px · hợp với ít ảnh chất lượng lớn)</option>
+            </select>
+          </div>
+          <div id="upload-progress" class="upload-progress hidden"></div>
+        </div>
+
+        <div class="panel-section">
+          <div class="panel-title">Thêm ảnh bằng đường dẫn (URL / Thư mục images)</div>
+          <div class="field">
+            <div class="row-inline">
+              <input id="url-img-input" type="text" class="input" placeholder="https://... hoặc ./images/anh-01.jpg" />
+              <button id="add-url-img-btn" type="button" class="btn btn-outline btn-sm">Thêm</button>
+            </div>
+            <div class="field-hint">Mẹo: Nếu có bộ ảnh rất nặng, đặt ảnh vào thư mục <code>images/</code> cạnh <code>index.html</code> rồi điền <code>./images/ten-anh.jpg</code>.</div>
+          </div>
+        </div>
+
+        <div class="row-inline" style="justify-content: space-between; margin-bottom: 10px;">
+          <span style="font-size: 12px; font-weight: 600; color: var(--muted); text-transform: uppercase; letter-spacing: 0.08em;">Danh sách ảnh (<span id="admin-photo-count">0</span>)</span>
+          <button id="clear-all-photos-btn" type="button" class="btn btn-danger-outline btn-sm">Xóa hết ảnh</button>
+        </div>
+        <div id="admin-photo-list" class="admin-photo-list"></div>
+      </div>
+
+      <!-- Tab 2: Categories -->
+      <div id="tab-categories" class="tab-pane hidden">
+        <div class="panel-section">
+          <div class="panel-title">Quản lý danh mục</div>
+          <div id="admin-cat-list" class="cat-list"></div>
+          <div class="row-inline">
+            <input id="new-cat-input" type="text" class="input" placeholder="Tên danh mục mới (VD: Film, Kỷ yếu...)" />
+            <button id="add-cat-btn" type="button" class="btn btn-primary btn-sm">Thêm</button>
+          </div>
+          <div class="field-hint">Đổi tên danh mục sẽ tự động cập nhật cho các ảnh đang thuộc danh mục đó.</div>
+        </div>
+
+        <div class="panel-section">
+          <div class="panel-title">Bố cục hiển thị</div>
+          <div class="field">
+            <label for="columns-select">Số cột ảnh trên máy tính</label>
+            <select id="columns-select" class="select">
+              <option value="2">2 cột (Ảnh lớn, thoáng mắt)</option>
+              <option value="3">3 cột (Cân đối, xem được nhiều)</option>
+            </select>
+          </div>
+          <div class="switch-row">
+            <div class="switch-label">
+              <strong>Hiện tên ảnh khi rê chuột</strong>
+              <span>Hiển thị tiêu đề &amp; danh mục nhẹ nhàng ở góc dưới</span>
+            </div>
+            <label class="toggle">
+              <input id="show-captions-toggle" type="checkbox" />
+              <span class="toggle-slider"></span>
+            </label>
+          </div>
+        </div>
+      </div>
+
+      <!-- Tab 3: Brand & Security -->
+      <div id="tab-security" class="tab-pane hidden">
+        <div class="panel-section">
+          <div class="panel-title">Thông tin thương hiệu</div>
+          <div class="field">
+            <label for="brand-name-input">Tên Studio / Nhiếp ảnh gia</label>
+            <input id="brand-name-input" type="text" class="input" placeholder="VD: MINH ANH" />
+          </div>
+          <div class="field">
+            <label for="brand-sub-input">Dòng phụ đề</label>
+            <input id="brand-sub-input" type="text" class="input" placeholder="VD: PHOTOGRAPHY PORTFOLIO" />
+          </div>
+          <div class="field">
+            <label for="brand-tagline-input">Câu giới thiệu ngắn (tùy chọn)</label>
+            <textarea id="brand-tagline-input" class="textarea" rows="2" placeholder="Để trống nếu muốn tối giản hoàn toàn"></textarea>
+          </div>
+          <div class="field">
+            <label for="footer-note-input">Ghi chú cuối trang</label>
+            <input id="footer-note-input" type="text" class="input" placeholder="VD: Liên hệ qua Instagram @..." />
+          </div>
+        </div>
+
+        <div class="panel-section">
+          <div class="panel-title">Link riêng tư &amp; Bảo vệ</div>
+          <div class="switch-row">
+            <div class="switch-label">
+              <strong>Khóa riêng tư bằng link / mã</strong>
+              <span>Chỉ ai có đúng link hoặc mã mới xem được ảnh</span>
+            </div>
+            <label class="toggle">
+              <input id="private-mode-toggle" type="checkbox" />
+              <span class="toggle-slider"></span>
+            </label>
+          </div>
+
+          <div id="private-key-area" style="margin-top: 12px;">
+            <div class="field">
+              <label for="access-key-input">Mã truy cập khách hàng</label>
+              <div class="row-inline">
+                <input id="access-key-input" type="text" class="input" placeholder="VD: studio2026" />
+                <button id="random-key-btn" type="button" class="btn btn-outline btn-sm">Tạo mã</button>
+              </div>
+            </div>
+            <div class="field">
+              <label>Đường link gửi khách hàng (chỉ xem ảnh)</label>
+              <div id="share-link-box" class="share-link-box"></div>
+              <div class="row-inline">
+                <button id="copy-share-link-btn" type="button" class="btn btn-accent btn-sm" style="flex:1;">Sao chép link khách</button>
+                <button id="preview-lock-btn" type="button" class="btn btn-outline btn-sm">Xem thử màn khóa</button>
+              </div>
+            </div>
+            <div id="local-file-note" class="field-hint hidden" style="color: var(--warn); margin-top: 6px;">
+              Bạn đang mở file trực tiếp trên máy (<code>file://</code>). Sau khi tải file lên Netlify Drop / GitHub Pages / Vercel, 2 đường link này mới dùng online được.
+            </div>
+          </div>
+
+          <div class="field" style="margin-top: 12px; padding-top: 12px; border-top: 1px solid var(--bg-soft);">
+            <label>Đường link Quản trị (chỉ dành riêng cho bạn)</label>
+            <div id="admin-link-box" class="share-link-box"></div>
+            <button id="copy-admin-link-btn" type="button" class="btn btn-outline btn-sm btn-block">Sao chép link Quản trị</button>
+            <div class="field-hint">Không gửi link này cho khách. Lưu (bookmark) để mỗi lần bấm vào là mở thẳng trang quản lý ảnh.</div>
+          </div>
+
+          <div class="switch-row" style="margin-top: 8px; padding-top: 12px; border-top: 1px solid var(--bg-soft);">
+            <div class="switch-label">
+              <strong>Luôn ẩn mục "Quản trị" với khách</strong>
+              <span>Mở bằng link có <code>?admin=1</code> hoặc nhấn <code>Ctrl+Shift+A</code> (<code>Cmd+Shift+A</code> trên Mac)</span>
+            </div>
+            <span class="status-pill" style="color: var(--ok); background: var(--ok-bg); border-color: #C8DEC9; flex-shrink: 0;">Cố định</span>
+          </div>
+          <div class="switch-row">
+            <div class="switch-label">
+              <strong>Chặn chuột phải lưu ảnh</strong>
+              <span>Hạn chế lưu ảnh nhanh khi khách xem portfolio</span>
+            </div>
+            <label class="toggle">
+              <input id="right-click-toggle" type="checkbox" />
+              <span class="toggle-slider"></span>
+            </label>
+          </div>
+          <div class="field" style="margin-top: 12px;">
+            <label for="admin-pin-input">Mật khẩu mở trang Quản trị (khuyên đặt trước khi gửi link)</label>
+            <input id="admin-pin-input" type="text" class="input" placeholder="Để trống nếu chưa cần" />
+            <div class="field-hint">Giúp khách có link xem ảnh không thể bấm vào sửa hoặc xóa portfolio của bạn.</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Tab 4: Export / Update -->
+      <div id="tab-export" class="tab-pane hidden">
+        <div id="export-status-callout" class="callout callout-neutral"></div>
+
+        <div class="panel-section">
+          <div class="panel-title">Xuất bản trang web đã cập nhật</div>
+          <p style="font-size: 12.5px; color: var(--muted); margin: 0 0 14px; line-height: 1.55;">
+            Mỗi khi bạn thêm/xóa ảnh hoặc đổi mã khóa, trình duyệt chỉ lưu nháp tạm trên máy này. Nhấn nút dưới đây để <strong>đóng gói tất cả ảnh &amp; cài đặt vào một file <code>index.html</code> mới</strong> — khi gửi hoặc tải lên web, mọi khách hàng sẽ thấy đúng bản mới nhất.
+          </p>
+          <button id="export-html-btn" type="button" class="btn btn-primary btn-block">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+              <polyline points="7 10 12 15 17 10"></polyline>
+              <line x1="12" y1="15" x2="12" y2="3"></line>
+            </svg>
+            <span>Tải file index.html đã cập nhật</span>
+          </button>
+          <div id="export-size-hint" class="field-hint" style="text-align: center; margin-top: 8px;"></div>
+        </div>
+
+        <div class="panel-section">
+          <div class="panel-title">Quy trình cập nhật lần sau (3 bước)</div>
+          <ol class="steps-list">
+            <li>Mở file <strong>index.html</strong> mới nhất của bạn, bấm <strong>Quản trị</strong> để thêm/sửa ảnh.</li>
+            <li>Vào mục <strong>Lưu file</strong> → bấm <strong>Tải file index.html đã cập nhật</strong> và ghi đè file cũ.</li>
+            <li>Kéo thả thư mục chứa file <code>index.html</code> đó lên <strong>Netlify Drop</strong>, <strong>GitHub Pages</strong> hoặc <strong>Vercel</strong> — link gửi khách sẽ giữ nguyên &amp; tự cập nhật.</li>
+          </ol>
+        </div>
+
+        <div class="panel-section">
+          <div class="panel-title">Sao lưu &amp; Khôi phục dữ liệu</div>
+          <div class="row-inline" style="margin-bottom: 10px;">
+            <button id="export-json-btn" type="button" class="btn btn-outline btn-sm" style="flex:1;">Tải sao lưu (.json)</button>
+            <button id="import-json-btn" type="button" class="btn btn-outline btn-sm" style="flex:1;">Nhập sao lưu (.json)</button>
+            <input id="import-json-input" type="file" accept=".json,application/json" class="hidden" />
+          </div>
+          <button id="discard-draft-btn" type="button" class="btn btn-danger-outline btn-sm btn-block">Bỏ bản nháp &amp; quay về dữ liệu trong file gốc</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="drawer-foot">
+      <div class="foot-meta">
+        <span>Dung lượng ước tính: <strong id="foot-size-label">0 KB</strong></span>
+        <span id="foot-storage-note">Đã lưu tạm</span>
+      </div>
+      <button id="foot-export-btn" type="button" class="btn btn-accent btn-block btn-sm">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+          <polyline points="7 10 12 15 17 10"></polyline>
+          <line x1="12" y1="15" x2="12" y2="3"></line>
+        </svg>
+        <span>Tải file index.html đã cập nhật</span>
+      </button>
+    </div>
+  </aside>
+
+  <!-- ========== MODAL (Admin PIN / Confirm) ========== -->
+  <div id="modal-root" class="modal-backdrop hidden">
+    <div class="modal-card">
+      <h3 id="modal-title">Xác nhận</h3>
+      <p id="modal-message"></p>
+      <div id="modal-input-wrap" class="hidden">
+        <input id="modal-input" type="password" class="input" placeholder="Nhập mật khẩu quản trị..." autocomplete="off" />
+        <div id="modal-error" class="lock-error" style="text-align:left;"></div>
+      </div>
+      <div class="modal-actions">
+        <button id="modal-cancel" type="button" class="btn btn-outline btn-sm">Hủy</button>
+        <button id="modal-confirm" type="button" class="btn btn-primary btn-sm">Đồng ý</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========== TOAST ========== -->
+  <div id="toast-wrap" class="toast-wrap" aria-live="polite"></div>
+
+  <!-- ========== EMBEDDED DATA (Auto-replaced when exporting) ========== -->
+  <script id="portfolio-seed-data" type="application/json">
+{
+  "version": 1,
+  "updatedAt": 1766242800000,
+  "brand": {
+    "name": "MINH ANH",
+    "subtitle": "PHOTOGRAPHY PORTFOLIO",
+    "tagline": "Ánh sáng tự nhiên, bố cục tĩnh lặng và những khoảnh khắc chân thật.",
+    "footerNote": "Không gian trưng bày riêng tư · Vui lòng không sao chép khi chưa có sự đồng ý."
+  },
+  "security": {
+    "privateMode": true,
+    "accessKey": "2026",
+    "adminPin": "",
+    "hideAdminBtn": true,
+    "disableRightClick": true
+  },
+  "settings": {
+    "columns": 3,
+    "showCaptions": true,
+    "compressPreset": "balanced"
+  },
+  "categories": [
+    "Chân dung",
+    "Cưới \u0026 Cặp đôi",
+    "Thời trang",
+    "Không gian"
+  ],
+  "photos": [
+    {
+      "id": "p-1",
+      "title": "Ánh sáng chiều bên cửa sổ",
+      "category": "Chân dung",
+      "note": "Hà Nội · 2026",
+      "src": "https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format\u0026fit=crop\u0026w=1000\u0026q=82",
+      "aspect": "4/5"
+    },
+    {
+      "id": "p-2",
+      "title": "Lời hẹn ước tĩnh lặng",
+      "category": "Cưới \u0026 Cặp đôi",
+      "note": "Đà Lạt · 2026",
+      "src": "https://images.unsplash.com/photo-1519741497674-611481863552?auto=format\u0026fit=crop\u0026w=1200\u0026q=82",
+      "aspect": "3/2"
+    },
+    {
+      "id": "p-3",
+      "title": "Sắc trầm trên lụa",
+      "category": "Thời trang",
+      "note": "Lookbook Thu · 2026",
+      "src": "https://images.unsplash.com/photo-1524504388940-b1c1722653e1?auto=format\u0026fit=crop\u0026w=1000\u0026q=82",
+      "aspect": "3/4"
+    },
+    {
+      "id": "p-4",
+      "title": "Khoảng thở buổi sáng",
+      "category": "Không gian",
+      "note": "Hội An · 2026",
+      "src": "https://images.unsplash.com/photo-1513694203232-719a280e022f?auto=format\u0026fit=crop\u0026w=1200\u0026q=82",
+      "aspect": "4/3"
+    },
+    {
+      "id": "p-5",
+      "title": "Chân dung tối giản 02",
+      "category": "Chân dung",
+      "note": "Studio · 2026",
+      "src": "https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?auto=format\u0026fit=crop\u0026w=1000\u0026q=82",
+      "aspect": "3/4"
+    },
+    {
+      "id": "p-6",
+      "title": "Chiều vàng bên đồi",
+      "category": "Cưới \u0026 Cặp đôi",
+      "note": "Đà Nẵng · 2026",
+      "src": "https://images.unsplash.com/photo-1532712938310-34cb3982ef74?auto=format\u0026fit=crop\u0026w=1200\u0026q=82",
+      "aspect": "4/3"
+    },
+    {
+      "id": "p-7",
+      "title": "Gió và nắng nhẹ",
+      "category": "Thời trang",
+      "note": "Editorial · 2026",
+      "src": "https://images.unsplash.com/photo-1469334031218-e382a71b716b?auto=format\u0026fit=crop\u0026w=1200\u0026q=82",
+      "aspect": "3/2"
+    },
+    {
+      "id": "p-8",
+      "title": "Nhịp màu ấm",
+      "category": "Thời trang",
+      "note": "Sài Gòn · 2026",
+      "src": "https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?auto=format\u0026fit=crop\u0026w=1000\u0026q=82",
+      "aspect": "4/5"
+    },
+    {
+      "id": "p-9",
+      "title": "Đường nét yên bình",
+      "category": "Không gian",
+      "note": "Kiến trúc nội thất · 2026",
+      "src": "https://images.unsplash.com/photo-1507652313519-d4e9174996dd?auto=format\u0026fit=crop\u0026w=1200\u0026q=82",
+      "aspect": "3/2"
+    }
+  ]
+}
+  </script>
+
+  <script>
+    (function () {
+      'use strict';
+
+      const STORAGE_KEY = 'portfolio_minimal_studio_draft_v1';
+      const SESSION_UNLOCK_KEY = 'portfolio_minimal_unlocked_v1';
+      const COMPRESS_PRESETS = {
+        light: { maxDim: 1000, quality: 0.74 },
+        balanced: { maxDim: 1400, quality: 0.82 },
+        high: { maxDim: 1920, quality: 0.88 }
+      };
+
+      const FALLBACK_SVG = 'data:image/svg+xml;charset=UTF-8,' + encodeURIComponent(
+        `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 720">
+          <rect width="600" height="720" fill="#EFEAE2"/>
+          <rect x="44" y="44" width="512" height="632" fill="none" stroke="#D5CEC4" stroke-width="1.5"/>
+          <circle cx="300" cy="336" r="28" fill="none" stroke="#B7AEA2" stroke-width="1.5"/>
+          <path d="M242 404l42-48 34 38 22-24 28 34" fill="none" stroke="#B7AEA2" stroke-width="1.5" stroke-linejoin="round"/>
+          <text x="300" y="454" text-anchor="middle" fill="#9E958C" font-family="Georgia, serif" font-size="18" letter-spacing="2">KHONG CO KET NOI</text>
+        </svg>`
+      );
+
+      let RAW_PAGE_HTML = '';
+      let seedData = null;
+      let state = null;
+      let activeCategory = 'ALL';
+      let currentLbIndex = 0;
+      let currentFiltered = [];
+      let isUnlocked = false;
+      let hasLocalDraft = false;
+      let storageQuotaExceeded = false;
+      let isAdminAuthenticated = false;
+      let modalResolve = null;
+      let modalMode = 'confirm';
+
+      const $ = (id) => document.getElementById(id);
+
+      function uid(prefix) {
+        return (prefix || 'id') + '-' + Date.now().toString(36) + '-' + Math.random().toString(36).slice(2, 7);
+      }
+
+      function deepClone(obj) {
+        return JSON.parse(JSON.stringify(obj));
+      }
+
+      function formatBytes(bytes) {
+        if (bytes < 1024) return bytes + ' B';
+        if (bytes < 1024 * 1024) return (bytes / 1024).toFixed(0) + ' KB';
+        return (bytes / (1024 * 1024)).toFixed(2) + ' MB';
+      }
+
+      function escapeHtmlForAttr(str) {
+        return String(str || '').replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+      }
+
+      function safeJsonForScript(obj) {
+        return JSON.stringify(obj, null, 2)
+          .replace(/</g, '\\u003c')
+          .replace(/>/g, '\\u003e')
+          .replace(/&/g, '\\u0026')
+          .replace(/\u2028/g, '\\u2028')
+          .replace(/\u2029/g, '\\u2029');
+      }
+
+      function getEstimatedSizeBytes() {
+        try {
+          return new Blob([JSON.stringify(state)]).size;
+        } catch (e) {
+          return JSON.stringify(state).length;
+        }
+      }
+
+      function showToast(msg, type) {
+        const wrap = $('toast-wrap');
+        const el = document.createElement('div');
+        el.className = 'toast' + (type === 'error' ? ' is-error' : type === 'ok' ? ' is-ok' : '');
+        el.textContent = msg;
+        wrap.appendChild(el);
+        setTimeout(() => {
+          el.style.opacity = '0';
+          el.style.transition = 'opacity 0.25s ease';
+          setTimeout(() => el.remove(), 260);
+        }, 3000);
+      }
+
+      function openConfirm(title, message, confirmText, isDanger) {
+        return new Promise((resolve) => {
+          modalMode = 'confirm';
+          modalResolve = resolve;
+          $('modal-title').textContent = title;
+          $('modal-message').textContent = message;
+          $('modal-input-wrap').classList.add('hidden');
+          const cBtn = $('modal-confirm');
+          cBtn.textContent = confirmText || 'Đồng ý';
+          cBtn.className = isDanger ? 'btn btn-danger-outline btn-sm' : 'btn btn-primary btn-sm';
+          $('modal-root').classList.remove('hidden');
+        });
+      }
+
+      function openPinPrompt(expectedPin) {
+        return new Promise((resolve) => {
+          modalMode = 'pin';
+          modalResolve = resolve;
+          $('modal-title').textContent = 'Nhập mật khẩu Quản trị';
+          $('modal-message').textContent = 'Trang này đã được bảo vệ để khách xem không thể chỉnh sửa ảnh.';
+          $('modal-input-wrap').classList.remove('hidden');
+          const inp = $('modal-input');
+          inp.value = '';
+          $('modal-error').textContent = '';
+          const cBtn = $('modal-confirm');
+          cBtn.textContent = 'Mở khóa';
+          cBtn.className = 'btn btn-primary btn-sm';
+          cBtn.dataset.expected = expectedPin;
+          $('modal-root').classList.remove('hidden');
+          setTimeout(() => inp.focus(), 60);
+        });
+      }
+
+      function closeModal(val) {
+        $('modal-root').classList.add('hidden');
+        if (modalResolve) {
+          const fn = modalResolve;
+          modalResolve = null;
+          fn(val);
+        }
+      }
+
+      /* ---------- State Persistence ---------- */
+      function normalizeState(raw) {
+        const s = raw && typeof raw === 'object' ? raw : {};
+        return {
+          version: 1,
+          updatedAt: typeof s.updatedAt === 'number' ? s.updatedAt : Date.now(),
+          brand: {
+            name: (s.brand && typeof s.brand.name === 'string') ? s.brand.name : 'MINH ANH',
+            subtitle: (s.brand && typeof s.brand.subtitle === 'string') ? s.brand.subtitle : 'PHOTOGRAPHY PORTFOLIO',
+            tagline: (s.brand && typeof s.brand.tagline === 'string') ? s.brand.tagline : '',
+            footerNote: (s.brand && typeof s.brand.footerNote === 'string') ? s.brand.footerNote : ''
+          },
+          security: {
+            privateMode: s.security ? Boolean(s.security.privateMode) : false,
+            accessKey: (s.security && typeof s.security.accessKey === 'string') ? s.security.accessKey : '2026',
+            adminPin: (s.security && typeof s.security.adminPin === 'string') ? s.security.adminPin : '',
+            hideAdminBtn: true,
+            disableRightClick: s.security ? Boolean(s.security.disableRightClick) : true
+          },
+          settings: {
+            columns: (s.settings && Number(s.settings.columns) === 2) ? 2 : 3,
+            showCaptions: s.settings ? Boolean(s.settings.showCaptions) : true,
+            compressPreset: (s.settings && COMPRESS_PRESETS[s.settings.compressPreset]) ? s.settings.compressPreset : 'balanced'
+          },
+          categories: Array.isArray(s.categories) ? s.categories.filter((c) => typeof c === 'string' && c.trim()).map((c) => c.trim()) : [],
+          photos: Array.isArray(s.photos) ? s.photos.filter((p) => p && typeof p.src === 'string' && p.src.trim()).map((p) => ({
+            id: p.id || uid('p'),
+            title: typeof p.title === 'string' ? p.title : '',
+            category: typeof p.category === 'string' ? p.category : '',
+            note: typeof p.note === 'string' ? p.note : '',
+            src: p.src,
+            aspect: p.aspect || ''
+          })) : []
+        };
+      }
+
+      function loadInitialState() {
+        const seedEl = $('portfolio-seed-data');
+        try {
+          seedData = normalizeState(JSON.parse(seedEl.textContent));
+        } catch (e) {
+          seedData = normalizeState({});
+        }
+
+        let localData = null;
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (raw) {
+            localData = normalizeState(JSON.parse(raw));
+          }
+        } catch (e) {
+          localData = null;
+        }
+
+        if (localData && localData.updatedAt > seedData.updatedAt) {
+          state = localData;
+          hasLocalDraft = true;
+        } else {
+          state = deepClone(seedData);
+          hasLocalDraft = false;
+        }
+      }
+
+      function persistState() {
+        state.updatedAt = Date.now();
+        hasLocalDraft = true;
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+          storageQuotaExceeded = false;
+        } catch (e) {
+          storageQuotaExceeded = true;
+          showToast('Bộ nhớ tạm trình duyệt đầy — hãy bấm "Tải file index.html" để lưu hết ảnh!', 'error');
+        }
+        updateStatusIndicators();
+      }
+
+      function updateStatusIndicators() {
+        const bytes = getEstimatedSizeBytes();
+        $('foot-size-label').textContent = formatBytes(bytes);
+        const sizeHint = $('export-size-hint');
+        if (sizeHint) {
+          sizeHint.textContent = 'Kích thước dữ liệu hiện tại: ' + formatBytes(bytes) + ' · ' + state.photos.length + ' ảnh';
+        }
+
+        const noteEl = $('foot-storage-note');
+        const draftBar = $('drawer-draft-bar');
+        const headerDraft = $('header-draft-pill');
+        const callout = $('export-status-callout');
+
+        if (storageQuotaExceeded) {
+          noteEl.textContent = 'Vượt giới hạn bộ nhớ tạm — cần xuất file!';
+          noteEl.style.color = 'var(--danger)';
+        } else if (hasLocalDraft) {
+          noteEl.textContent = 'Có bản nháp chưa xuất';
+          noteEl.style.color = 'var(--warn)';
+        } else {
+          noteEl.textContent = 'Khớp với file gốc';
+          noteEl.style.color = 'var(--ok)';
+        }
+
+        if (hasLocalDraft) {
+          draftBar.classList.remove('hidden');
+          headerDraft.classList.toggle('hidden', !canShowAdminUi());
+          if (callout) {
+            callout.className = 'callout callout-warn';
+            callout.innerHTML = '<strong>Đang có thay đổi chưa xuất bản.</strong> Nếu gửi file cũ cho khách, họ sẽ chưa thấy các ảnh bạn vừa thêm. Hãy bấm nút tải file bên dưới.';
+          }
+        } else {
+          draftBar.classList.add('hidden');
+          headerDraft.classList.add('hidden');
+          if (callout) {
+            callout.className = 'callout callout-ok';
+            callout.innerHTML = '<strong>Mọi thứ đã đồng bộ với file index.html hiện tại.</strong> Bạn có thể gửi hoặc tải lên web ngay.';
+          }
+        }
+      }
+
+      /* ---------- Access Control ---------- */
+      function isAdminUrlMode() {
+        return new URLSearchParams(window.location.search).get('admin') === '1';
+      }
+
+      function canShowAdminUi() {
+        return isAdminUrlMode() || isAdminAuthenticated;
+      }
+
+      function checkInitialAccess() {
+        const params = new URLSearchParams(window.location.search);
+        const urlKey = (params.get('key') || '').trim();
+        const wantAdmin = isAdminUrlMode();
+
+        if (!state.security.privateMode || !state.security.accessKey.trim()) {
+          isUnlocked = true;
+          return { wantAdmin };
+        }
+
+        const expected = state.security.accessKey.trim();
+        if (urlKey && urlKey === expected) {
+          isUnlocked = true;
+          try { sessionStorage.setItem(SESSION_UNLOCK_KEY, expected); } catch (e) {}
+          return { wantAdmin };
+        }
+
+        try {
+          if (sessionStorage.getItem(SESSION_UNLOCK_KEY) === expected) {
+            isUnlocked = true;
+            return { wantAdmin };
+          }
+        } catch (e) {}
+
+        isUnlocked = false;
+        return { wantAdmin };
+      }
+
+      function renderGate() {
+        $('lock-brand-name').textContent = state.brand.name || 'PORTFOLIO';
+        $('lock-brand-sub').textContent = state.brand.subtitle || '';
+
+        if (isUnlocked) {
+          $('lock-screen').classList.add('hidden');
+          $('main-app').classList.remove('hidden');
+        } else {
+          $('lock-screen').classList.remove('hidden');
+          $('main-app').classList.add('hidden');
+          // Luôn luôn ẩn lối vào Quản trị trên màn hình khóa đối với khách
+          $('lock-owner-wrap').classList.toggle('hidden', !canShowAdminUi());
+        }
+      }
+
+      /* ---------- Public Portfolio Render ---------- */
+      function renderPortfolio() {
+        document.title = (state.brand.name || 'Portfolio') + (state.brand.subtitle ? ' — ' + state.brand.subtitle : '');
+        $('header-brand-name').textContent = state.brand.name || 'PORTFOLIO';
+        $('header-brand-sub').textContent = state.brand.subtitle || '';
+
+        const tagline = (state.brand.tagline || '').trim();
+        if (tagline) {
+          $('intro-tagline').textContent = tagline;
+          $('intro-block').classList.remove('hidden');
+        } else {
+          $('intro-block').classList.add('hidden');
+        }
+
+        $('footer-brand').textContent = state.brand.name || '';
+        $('footer-note').textContent = state.brand.footerNote || '';
+
+        if (state.security.privateMode && state.security.accessKey.trim()) {
+          $('header-lock-pill').classList.remove('hidden');
+        } else {
+          $('header-lock-pill').classList.add('hidden');
+        }
+
+        // Luôn luôn ẩn nút Quản trị với khách; chỉ hiện khi mở bằng ?admin=1 hoặc đã xác thực chủ trang
+        $('open-admin-btn').classList.toggle('hidden', !canShowAdminUi());
+
+        renderFilters();
+        renderGallery();
+        updateStatusIndicators();
+      }
+
+      function renderFilters() {
+        const wrap = $('category-filters');
+        wrap.innerHTML = '';
+
+        const usedCats = state.categories.slice();
+        if (activeCategory !== 'ALL' && !usedCats.includes(activeCategory)) {
+          activeCategory = 'ALL';
+        }
+
+        const mkChip = (label, value, count) => {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'filter-chip' + (activeCategory === value ? ' active' : '');
+          btn.textContent = label;
+          const span = document.createElement('span');
+          span.className = 'filter-count';
+          span.textContent = count;
+          btn.appendChild(span);
+          btn.addEventListener('click', () => {
+            activeCategory = value;
+            renderFilters();
+            renderGallery();
+          });
+          return btn;
+        };
+
+        wrap.appendChild(mkChip('Tất cả', 'ALL', state.photos.length));
+        usedCats.forEach((cat) => {
+          const count = state.photos.filter((p) => p.category === cat).length;
+          if (count > 0 || usedCats.length <= 6) {
+            wrap.appendChild(mkChip(cat, cat, count));
+          }
+        });
+      }
+
+      function renderGallery() {
+        const grid = $('gallery-grid');
+        grid.className = 'masonry-grid' + (state.settings.columns === 2 ? ' cols-2' : '');
+        grid.innerHTML = '';
+
+        currentFiltered = activeCategory === 'ALL'
+          ? state.photos.slice()
+          : state.photos.filter((p) => p.category === activeCategory);
+
+        if (!currentFiltered.length) {
+          const empty = document.createElement('div');
+          empty.className = 'empty-state';
+          empty.style.columnSpan = 'all';
+          empty.innerHTML = canShowAdminUi()
+            ? '<div style="font-family:var(--serif);font-size:22px;color:var(--ink);">Chưa có ảnh nào trong mục này</div><p>Nhấn nút <strong>Quản trị</strong> ở góc trên bên phải để tải ảnh của bạn lên.</p>'
+            : '<div style="font-family:var(--serif);font-size:22px;color:var(--ink);">Chưa có ảnh nào trong mục này</div><p>Bộ ảnh đang được cập nhật.</p>';
+          grid.appendChild(empty);
+          return;
+        }
+
+        currentFiltered.forEach((photo, idx) => {
+          const card = document.createElement('article');
+          card.className = 'photo-card';
+          card.style.animationDelay = Math.min(idx * 35, 280) + 'ms';
+
+          const img = document.createElement('img');
+          img.src = photo.src;
+          img.alt = photo.title || 'Ảnh portfolio';
+          img.loading = idx < 4 ? 'eager' : 'lazy';
+          img.decoding = 'async';
+          img.addEventListener('error', () => {
+            if (img.src !== FALLBACK_SVG) img.src = FALLBACK_SVG;
+          });
+
+          card.appendChild(img);
+
+          if (state.settings.showCaptions && (photo.title || photo.category || photo.note)) {
+            const ov = document.createElement('div');
+            ov.className = 'photo-overlay';
+            if (photo.category) {
+              const c = document.createElement('div');
+              c.className = 'photo-overlay-cat';
+              c.textContent = photo.category;
+              ov.appendChild(c);
+            }
+            if (photo.title) {
+              const t = document.createElement('h3');
+              t.className = 'photo-overlay-title';
+              t.textContent = photo.title;
+              ov.appendChild(t);
+            }
+            if (photo.note) {
+              const n = document.createElement('div');
+              n.className = 'photo-overlay-note';
+              n.textContent = photo.note;
+              ov.appendChild(n);
+            }
+            card.appendChild(ov);
+          }
+
+          card.addEventListener('click', () => openLightbox(idx));
+          grid.appendChild(card);
+        });
+      }
+
+      /* ---------- Lightbox ---------- */
+      function openLightbox(idx) {
+        if (!currentFiltered.length) return;
+        currentLbIndex = (idx + currentFiltered.length) % currentFiltered.length;
+        updateLightboxContent();
+        $('lightbox').classList.add('open');
+        document.body.style.overflow = 'hidden';
+      }
+
+      function closeLightbox() {
+        $('lightbox').classList.remove('open');
+        document.body.style.overflow = '';
+      }
+
+      function updateLightboxContent() {
+        const p = currentFiltered[currentLbIndex];
+        if (!p) return;
+        const img = $('lb-img');
+        img.src = p.src;
+        img.alt = p.title || 'Ảnh phóng to';
+        img.onerror = () => { if (img.src !== FALLBACK_SVG) img.src = FALLBACK_SVG; };
+        $('lb-counter').textContent = (currentLbIndex + 1) + ' / ' + currentFiltered.length;
+        $('lb-cat').textContent = p.category || '';
+        $('lb-title').textContent = p.title || '';
+        $('lb-note').textContent = p.note || '';
+      }
+
+      function stepLightbox(delta) {
+        if (currentFiltered.length <= 1) return;
+        currentLbIndex = (currentLbIndex + delta + currentFiltered.length) % currentFiltered.length;
+        updateLightboxContent();
+      }
+
+      /* ---------- Admin Drawer ---------- */
+      async function requestOpenAdmin(targetTab) {
+        const pin = (state.security.adminPin || '').trim();
+        if (pin && !isAdminAuthenticated) {
+          const ok = await openPinPrompt(pin);
+          if (!ok) return;
+          isAdminAuthenticated = true;
+        }
+        // Khi chủ trang đã mở quản trị trong phiên này (VD: qua phím tắt), hiện nút để dễ mở lại
+        isAdminAuthenticated = true;
+        if (isUnlocked) renderPortfolio();
+        else renderGate();
+        openAdminDrawer(targetTab);
+      }
+
+      function openAdminDrawer(targetTab) {
+        renderAdminAll();
+        if (targetTab) switchTab(targetTab);
+        $('drawer-backdrop').classList.add('open');
+        $('admin-drawer').classList.add('open');
+      }
+
+      function closeAdminDrawer() {
+        $('drawer-backdrop').classList.remove('open');
+        $('admin-drawer').classList.remove('open');
+      }
+
+      function switchTab(tabName) {
+        document.querySelectorAll('.drawer-tab').forEach((t) => {
+          t.classList.toggle('active', t.dataset.tab === tabName);
+        });
+        document.querySelectorAll('.tab-pane').forEach((p) => {
+          p.classList.toggle('hidden', p.id !== 'tab-' + tabName);
+        });
+        if (tabName === 'security') updateShareLinkDisplay();
+        if (tabName === 'export') updateStatusIndicators();
+      }
+
+      function renderAdminAll() {
+        $('compress-preset').value = state.settings.compressPreset;
+        $('columns-select').value = String(state.settings.columns);
+        $('show-captions-toggle').checked = state.settings.showCaptions;
+        $('brand-name-input').value = state.brand.name;
+        $('brand-sub-input').value = state.brand.subtitle;
+        $('brand-tagline-input').value = state.brand.tagline;
+        $('footer-note-input').value = state.brand.footerNote;
+        $('private-mode-toggle').checked = state.security.privateMode;
+        $('access-key-input').value = state.security.accessKey;
+        $('right-click-toggle').checked = state.security.disableRightClick;
+        $('admin-pin-input').value = state.security.adminPin;
+        $('private-key-area').classList.toggle('hidden', !state.security.privateMode);
+
+        renderAdminPhotoList();
+        renderAdminCatList();
+        updateShareLinkDisplay();
+        updateStatusIndicators();
+      }
+
+      function renderAdminPhotoList() {
+        $('admin-photo-count').textContent = state.photos.length;
+        const list = $('admin-photo-list');
+        list.innerHTML = '';
+
+        if (!state.photos.length) {
+          list.innerHTML = '<div class="callout callout-neutral" style="text-align:center;">Chưa có ảnh nào. Hãy kéo thả ảnh ở khung phía trên để bắt đầu.</div>';
+          return;
+        }
+
+        state.photos.forEach((photo, idx) => {
+          const item = document.createElement('div');
+          item.className = 'admin-photo-item';
+
+          const thumb = document.createElement('img');
+          thumb.className = 'admin-thumb';
+          thumb.src = photo.src;
+          thumb.alt = '';
+          thumb.onerror = () => { if (thumb.src !== FALLBACK_SVG) thumb.src = FALLBACK_SVG; };
+
+          const fields = document.createElement('div');
+          fields.className = 'admin-photo-fields';
+
+          const titleInput = document.createElement('input');
+          titleInput.type = 'text';
+          titleInput.className = 'input';
+          titleInput.placeholder = 'Tên bức ảnh (tùy chọn)';
+          titleInput.value = photo.title;
+          titleInput.addEventListener('change', () => {
+            photo.title = titleInput.value.trim();
+            persistState();
+            renderGallery();
+          });
+
+          const row = document.createElement('div');
+          row.className = 'admin-photo-row';
+
+          const catSelect = document.createElement('select');
+          catSelect.className = 'select';
+          const blankOpt = document.createElement('option');
+          blankOpt.value = '';
+          blankOpt.textContent = 'Không phân loại';
+          catSelect.appendChild(blankOpt);
+          state.categories.forEach((c) => {
+            const o = document.createElement('option');
+            o.value = c;
+            o.textContent = c;
+            catSelect.appendChild(o);
+          });
+          if (photo.category && !state.categories.includes(photo.category)) {
+            const extra = document.createElement('option');
+            extra.value = photo.category;
+            extra.textContent = photo.category;
+            catSelect.appendChild(extra);
+          }
+          catSelect.value = photo.category;
+          catSelect.addEventListener('change', () => {
+            photo.category = catSelect.value;
+            persistState();
+            renderFilters();
+            renderGallery();
+          });
+
+          const noteInput = document.createElement('input');
+          noteInput.type = 'text';
+          noteInput.className = 'input';
+          noteInput.placeholder = 'Địa điểm / Năm';
+          noteInput.value = photo.note;
+          noteInput.addEventListener('change', () => {
+            photo.note = noteInput.value.trim();
+            persistState();
+            renderGallery();
+          });
+
+          row.appendChild(catSelect);
+          row.appendChild(noteInput);
+          fields.appendChild(titleInput);
+          fields.appendChild(row);
+
+          const actions = document.createElement('div');
+          actions.className = 'admin-photo-actions';
+
+          const upBtn = document.createElement('button');
+          upBtn.type = 'button';
+          upBtn.className = 'icon-btn';
+          upBtn.title = 'Đưa lên';
+          upBtn.disabled = idx === 0;
+          upBtn.innerHTML = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><polyline points="18 15 12 9 6 15"></polyline></svg>';
+          upBtn.addEventListener('click', () => {
+            if (idx === 0) return;
+            const tmp = state.photos[idx - 1];
+            state.photos[idx - 1] = state.photos[idx];
+            state.photos[idx] = tmp;
+            persistState();
+            renderAdminPhotoList();
+            renderGallery();
+          });
+
+          const downBtn = document.createElement('button');
+          downBtn.type = 'button';
+          downBtn.className = 'icon-btn';
+          downBtn.title = 'Đưa xuống';
+          downBtn.disabled = idx === state.photos.length - 1;
+          downBtn.innerHTML = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><polyline points="6 9 12 15 18 9"></polyline></svg>';
+          downBtn.addEventListener('click', () => {
+            if (idx === state.photos.length - 1) return;
+            const tmp = state.photos[idx + 1];
+            state.photos[idx + 1] = state.photos[idx];
+            state.photos[idx] = tmp;
+            persistState();
+            renderAdminPhotoList();
+            renderGallery();
+          });
+
+          const delBtn = document.createElement('button');
+          delBtn.type = 'button';
+          delBtn.className = 'icon-btn danger';
+          delBtn.title = 'Xóa ảnh';
+          delBtn.innerHTML = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><polyline points="3 6 5 6 21 6"></polyline><path d="M19 6l-1 14H6L5 6"></path><path d="M10 11v6M14 11v6"></path></svg>';
+          delBtn.addEventListener('click', () => {
+            state.photos.splice(idx, 1);
+            persistState();
+            renderAdminPhotoList();
+            renderFilters();
+            renderGallery();
+            showToast('Đã xóa ảnh');
+          });
+
+          actions.appendChild(upBtn);
+          actions.appendChild(downBtn);
+          actions.appendChild(delBtn);
+
+          item.appendChild(thumb);
+          item.appendChild(fields);
+          item.appendChild(actions);
+          list.appendChild(item);
+        });
+      }
+
+      function renderAdminCatList() {
+        const list = $('admin-cat-list');
+        list.innerHTML = '';
+
+        if (!state.categories.length) {
+          list.innerHTML = '<div class="field-hint">Chưa có danh mục nào.</div>';
+          return;
+        }
+
+        state.categories.forEach((cat, idx) => {
+          const row = document.createElement('div');
+          row.className = 'cat-item';
+
+          const inp = document.createElement('input');
+          inp.type = 'text';
+          inp.value = cat;
+          inp.addEventListener('change', () => {
+            const next = inp.value.trim();
+            if (!next || next === cat) {
+              inp.value = cat;
+              return;
+            }
+            if (state.categories.includes(next)) {
+              showToast('Tên danh mục đã tồn tại', 'error');
+              inp.value = cat;
+              return;
+            }
+            state.categories[idx] = next;
+            state.photos.forEach((p) => { if (p.category === cat) p.category = next; });
+            if (activeCategory === cat) activeCategory = next;
+            persistState();
+            renderAdminCatList();
+            renderAdminPhotoList();
+            renderFilters();
+            renderGallery();
+            showToast('Đã đổi tên danh mục');
+          });
+
+          const count = document.createElement('span');
+          count.className = 'cat-item-count';
+          count.textContent = state.photos.filter((p) => p.category === cat).length + ' ảnh';
+
+          const del = document.createElement('button');
+          del.type = 'button';
+          del.className = 'icon-btn danger';
+          del.title = 'Xóa danh mục';
+          del.innerHTML = '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M18 6L6 18M6 6l12 12"></path></svg>';
+          del.addEventListener('click', () => {
+            state.categories.splice(idx, 1);
+            if (activeCategory === cat) activeCategory = 'ALL';
+            persistState();
+            renderAdminCatList();
+            renderAdminPhotoList();
+            renderFilters();
+            renderGallery();
+          });
+
+          row.appendChild(inp);
+          row.appendChild(count);
+          row.appendChild(del);
+          list.appendChild(row);
+        });
+      }
+
+      function getShareUrl() {
+        const key = (state.security.accessKey || '').trim();
+        const base = window.location.href.split('?')[0].split('#')[0];
+        if (!state.security.privateMode || !key) return base;
+        return base + '?key=' + encodeURIComponent(key);
+      }
+
+      function getAdminUrl() {
+        const key = (state.security.accessKey || '').trim();
+        const base = window.location.href.split('?')[0].split('#')[0];
+        if (state.security.privateMode && key) {
+          return base + '?key=' + encodeURIComponent(key) + '&admin=1';
+        }
+        return base + '?admin=1';
+      }
+
+      function updateShareLinkDisplay() {
+        $('share-link-box').textContent = getShareUrl();
+        $('admin-link-box').textContent = getAdminUrl();
+        const isLocal = window.location.protocol === 'file:';
+        $('local-file-note').classList.toggle('hidden', !isLocal);
+      }
+
+      /* ---------- Image Compression ---------- */
+      function compressImageFile(file, presetKey) {
+        const preset = COMPRESS_PRESETS[presetKey] || COMPRESS_PRESETS.balanced;
+        return new Promise((resolve, reject) => {
+          const reader = new FileReader();
+          reader.onerror = () => reject(new Error('Không đọc được file'));
+          reader.onload = () => {
+            const img = new Image();
+            img.onerror = () => reject(new Error('Định dạng ảnh không hỗ trợ'));
+            img.onload = () => {
+              let w = img.naturalWidth || img.width;
+              let h = img.naturalHeight || img.height;
+              if (Math.max(w, h) > preset.maxDim) {
+                const scale = preset.maxDim / Math.max(w, h);
+                w = Math.round(w * scale);
+                h = Math.round(h * scale);
+              }
+              const canvas = document.createElement('canvas');
+              canvas.width = w;
+              canvas.height = h;
+              const ctx = canvas.getContext('2d');
+              ctx.fillStyle = '#FFFFFF';
+              ctx.fillRect(0, 0, w, h);
+              ctx.drawImage(img, 0, 0, w, h);
+
+              let dataUrl = '';
+              try {
+                dataUrl = canvas.toDataURL('image/webp', preset.quality);
+                if (!dataUrl.startsWith('data:image/webp')) {
+                  dataUrl = canvas.toDataURL('image/jpeg', preset.quality);
+                }
+              } catch (e) {
+                dataUrl = canvas.toDataURL('image/jpeg', preset.quality);
+              }
+              resolve({
+                src: dataUrl,
+                origSize: file.size,
+                compSize: Math.round((dataUrl.length * 3) / 4)
+              });
+            };
+            img.src = reader.result;
+          };
+          reader.readAsDataURL(file);
+        });
+      }
+
+      async function handleUploadFiles(fileList) {
+        const files = Array.from(fileList || []).filter((f) => f.type.startsWith('image/'));
+        if (!files.length) {
+          showToast('Vui lòng chọn file ảnh (JPG, PNG, WebP)', 'error');
+          return;
+        }
+        const prog = $('upload-progress');
+        prog.classList.remove('hidden');
+        let totalOrig = 0;
+        let totalComp = 0;
+        let added = 0;
+        const defaultCat = activeCategory !== 'ALL' ? activeCategory : (state.categories[0] || '');
+
+        for (let i = 0; i < files.length; i++) {
+          const f = files[i];
+          prog.textContent = 'Đang tối ưu ảnh ' + (i + 1) + ' / ' + files.length + '...';
+          try {
+            const res = await compressImageFile(f, state.settings.compressPreset);
+            totalOrig += res.origSize;
+            totalComp += res.compSize;
+            const cleanName = f.name.replace(/\.[^.]+$/, '').replace(/[-_]+/g, ' ').trim();
+            state.photos.unshift({
+              id: uid('p'),
+              title: cleanName,
+              category: defaultCat,
+              note: String(new Date().getFullYear()),
+              src: res.src,
+              aspect: ''
+            });
+            added++;
+          } catch (e) {
+            showToast('Lỗi ảnh: ' + f.name, 'error');
+          }
+        }
+
+        if (added > 0) {
+          persistState();
+          renderAdminPhotoList();
+          renderFilters();
+          renderGallery();
+          prog.textContent = 'Đã thêm ' + added + ' ảnh (' + formatBytes(totalOrig) + ' → ' + formatBytes(totalComp) + '). Nhớ bấm "Tải file index.html" để lưu cố định.';
+          showToast('Đã tải lên ' + added + ' ảnh', 'ok');
+        } else {
+          prog.classList.add('hidden');
+        }
+        $('file-input').value = '';
+      }
+
+      /* ---------- Export / Backup ---------- */
+      function exportUpdatedHtml() {
+        if (!RAW_PAGE_HTML || !RAW_PAGE_HTML.includes('id="portfolio-seed-data"')) {
+          showToast('Không tạo được bản xuất HTML', 'error');
+          return;
+        }
+        const exported = deepClone(state);
+        exported.updatedAt = Date.now();
+        const safeJson = safeJsonForScript(exported);
+        const updatedHtml = RAW_PAGE_HTML.replace(
+          /(<script\b[^>]*id="portfolio-seed-data"[^>]*>)([\s\S]*?)(<\/script>)/i,
+          (_, open, _old, close) => open + '\n' + safeJson + '\n  ' + close
+        );
+
+        const blob = new Blob([updatedHtml], { type: 'text/html;charset=utf-8' });
+        const a = document.createElement('a');
+        a.href = URL.createObjectURL(blob);
+        a.download = 'index.html';
+        document.body.appendChild(a);
+        a.click();
+        setTimeout(() => {
+          URL.revokeObjectURL(a.href);
+          a.remove();
+        }, 500);
+
+        seedData = deepClone(exported);
+        state.updatedAt = exported.updatedAt;
+        hasLocalDraft = false;
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+          storageQuotaExceeded = false;
+        } catch (e) {}
+        updateStatusIndicators();
+        showToast('Đã tải file index.html mới (' + formatBytes(blob.size) + ')!', 'ok');
+      }
+
+      function exportBackupJson() {
+        const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json;charset=utf-8' });
+        const a = document.createElement('a');
+        const dateStr = new Date().toISOString().slice(0, 10);
+        a.href = URL.createObjectURL(blob);
+        a.download = 'portfolio-backup-' + dateStr + '.json';
+        document.body.appendChild(a);
+        a.click();
+        setTimeout(() => {
+          URL.revokeObjectURL(a.href);
+          a.remove();
+        }, 500);
+        showToast('Đã tải file sao lưu JSON', 'ok');
+      }
+
+      function importBackupJson(file) {
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = () => {
+          try {
+            const parsed = JSON.parse(reader.result);
+            state = normalizeState(parsed);
+            persistState();
+            renderAdminAll();
+            renderPortfolio();
+            showToast('Đã khôi phục dữ liệu từ file sao lưu', 'ok');
+          } catch (e) {
+            showToast('File sao lưu JSON không hợp lệ', 'error');
+          }
+          $('import-json-input').value = '';
+        };
+        reader.readAsText(file);
+      }
+
+      /* ---------- Event Wiring ---------- */
+      function bindEvents() {
+        // Lock screen
+        $('lock-form').addEventListener('submit', (e) => {
+          e.preventDefault();
+          const val = $('lock-key-input').value.trim();
+          const expected = (state.security.accessKey || '').trim();
+          if (val === expected) {
+            isUnlocked = true;
+            try { sessionStorage.setItem(SESSION_UNLOCK_KEY, expected); } catch (err) {}
+            $('lock-error').textContent = '';
+            $('lock-key-input').value = '';
+            renderGate();
+            renderPortfolio();
+          } else {
+            $('lock-error').textContent = 'Mã truy cập chưa đúng. Vui lòng thử lại.';
+          }
+        });
+
+        $('lock-open-admin').addEventListener('click', () => {
+          requestOpenAdmin('security');
+        });
+
+        // Header
+        $('open-admin-btn').addEventListener('click', () => requestOpenAdmin());
+        $('header-draft-pill').addEventListener('click', () => requestOpenAdmin('export'));
+        $('close-admin-btn').addEventListener('click', closeAdminDrawer);
+        $('drawer-backdrop').addEventListener('click', closeAdminDrawer);
+        $('quick-export-from-bar').addEventListener('click', exportUpdatedHtml);
+
+        // Tabs
+        document.querySelectorAll('.drawer-tab').forEach((tab) => {
+          tab.addEventListener('click', () => switchTab(tab.dataset.tab));
+        });
+
+        // Lightbox
+        $('lb-close').addEventListener('click', closeLightbox);
+        $('lb-prev').addEventListener('click', (e) => { e.stopPropagation(); stepLightbox(-1); });
+        $('lb-next').addEventListener('click', (e) => { e.stopPropagation(); stepLightbox(1); });
+        $('lightbox').addEventListener('click', (e) => {
+          if (e.target === $('lightbox') || e.target === $('lb-stage')) closeLightbox();
+        });
+
+        let touchStartX = 0;
+        $('lightbox').addEventListener('touchstart', (e) => {
+          if (e.changedTouches && e.changedTouches.length) touchStartX = e.changedTouches[0].screenX;
+        }, { passive: true });
+        $('lightbox').addEventListener('touchend', (e) => {
+          if (!e.changedTouches || !e.changedTouches.length) return;
+          const dx = e.changedTouches[0].screenX - touchStartX;
+          if (Math.abs(dx) > 45) stepLightbox(dx < 0 ? 1 : -1);
+        }, { passive: true });
+
+        // Keyboard shortcuts
+        document.addEventListener('keydown', (e) => {
+          if ($('lightbox').classList.contains('open')) {
+            if (e.key === 'Escape') closeLightbox();
+            if (e.key === 'ArrowRight') stepLightbox(1);
+            if (e.key === 'ArrowLeft') stepLightbox(-1);
+          } else if ($('admin-drawer').classList.contains('open') && e.key === 'Escape') {
+            closeAdminDrawer();
+          }
+          if ((e.ctrlKey || e.metaKey) && e.shiftKey && e.key.toLowerCase() === 'a') {
+            e.preventDefault();
+            requestOpenAdmin();
+          }
+        });
+
+        // Upload dropzone
+        const dz = $('dropzone');
+        dz.addEventListener('click', () => $('file-input').click());
+        dz.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); $('file-input').click(); } });
+        dz.addEventListener('dragover', (e) => { e.preventDefault(); dz.classList.add('dragover'); });
+        dz.addEventListener('dragleave', () => dz.classList.remove('dragover'));
+        dz.addEventListener('drop', (e) => {
+          e.preventDefault();
+          dz.classList.remove('dragover');
+          handleUploadFiles(e.dataTransfer.files);
+        });
+        $('file-input').addEventListener('change', (e) => handleUploadFiles(e.target.files));
+
+        $('compress-preset').addEventListener('change', (e) => {
+          state.settings.compressPreset = e.target.value;
+          persistState();
+        });
+
+        // Add image by URL
+        $('add-url-img-btn').addEventListener('click', () => {
+          const url = $('url-img-input').value.trim();
+          if (!url) return;
+          const defaultCat = activeCategory !== 'ALL' ? activeCategory : (state.categories[0] || '');
+          state.photos.unshift({
+            id: uid('p'),
+            title: '',
+            category: defaultCat,
+            note: '',
+            src: url,
+            aspect: ''
+          });
+          $('url-img-input').value = '';
+          persistState();
+          renderAdminPhotoList();
+          renderFilters();
+          renderGallery();
+          showToast('Đã thêm ảnh từ đường dẫn', 'ok');
+        });
+
+        $('clear-all-photos-btn').addEventListener('click', async () => {
+          if (!state.photos.length) return;
+          const ok = await openConfirm('Xóa toàn bộ ảnh?', 'Tất cả ' + state.photos.length + ' ảnh hiện tại sẽ bị gỡ khỏi portfolio để bạn tải bộ ảnh mới lên.', 'Xóa hết', true);
+          if (!ok) return;
+          state.photos = [];
+          persistState();
+          renderAdminPhotoList();
+          renderFilters();
+          renderGallery();
+          showToast('Đã xóa hết ảnh');
+        });
+
+        // Categories
+        $('add-cat-btn').addEventListener('click', () => {
+          const val = $('new-cat-input').value.trim();
+          if (!val) return;
+          if (state.categories.includes(val)) {
+            showToast('Danh mục đã tồn tại', 'error');
+            return;
+          }
+          state.categories.push(val);
+          $('new-cat-input').value = '';
+          persistState();
+          renderAdminCatList();
+          renderAdminPhotoList();
+          renderFilters();
+          showToast('Đã thêm danh mục "' + val + '"', 'ok');
+        });
+
+        $('new-cat-input').addEventListener('keydown', (e) => {
+          if (e.key === 'Enter') {
+            e.preventDefault();
+            $('add-cat-btn').click();
+          }
+        });
+
+        // Layout settings
+        $('columns-select').addEventListener('change', (e) => {
+          state.settings.columns = Number(e.target.value) === 2 ? 2 : 3;
+          persistState();
+          renderGallery();
+        });
+
+        $('show-captions-toggle').addEventListener('change', (e) => {
+          state.settings.showCaptions = e.target.checked;
+          persistState();
+          renderGallery();
+        });
+
+        // Brand settings
+        $('brand-name-input').addEventListener('input', (e) => {
+          state.brand.name = e.target.value;
+          persistState();
+          renderPortfolio();
+          $('lock-brand-name').textContent = state.brand.name || 'PORTFOLIO';
+        });
+        $('brand-sub-input').addEventListener('input', (e) => {
+          state.brand.subtitle = e.target.value;
+          persistState();
+          renderPortfolio();
+          $('lock-brand-sub').textContent = state.brand.subtitle || '';
+        });
+        $('brand-tagline-input').addEventListener('input', (e) => {
+          state.brand.tagline = e.target.value;
+          persistState();
+          renderPortfolio();
+        });
+        $('footer-note-input').addEventListener('input', (e) => {
+          state.brand.footerNote = e.target.value;
+          persistState();
+          renderPortfolio();
+        });
+
+        // Security settings
+        $('private-mode-toggle').addEventListener('change', (e) => {
+          state.security.privateMode = e.target.checked;
+          $('private-key-area').classList.toggle('hidden', !e.target.checked);
+          persistState();
+          updateShareLinkDisplay();
+          renderPortfolio();
+        });
+
+        $('access-key-input').addEventListener('input', (e) => {
+          state.security.accessKey = e.target.value;
+          persistState();
+          updateShareLinkDisplay();
+          renderPortfolio();
+        });
+
+        $('random-key-btn').addEventListener('click', () => {
+          const chars = 'abcdefghjkmnpqrstuvwxyz23456789';
+          let k = '';
+          for (let i = 0; i < 6; i++) k += chars[Math.floor(Math.random() * chars.length)];
+          state.security.accessKey = k;
+          $('access-key-input').value = k;
+          persistState();
+          updateShareLinkDisplay();
+          showToast('Đã tạo mã mới: ' + k, 'ok');
+        });
+
+        function copyTextWithToast(text, okMsg) {
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(text).then(() => {
+              showToast(okMsg, 'ok');
+            }).catch(() => fallbackCopy(text, okMsg));
+          } else {
+            fallbackCopy(text, okMsg);
+          }
+        }
+
+        $('copy-share-link-btn').addEventListener('click', () => {
+          copyTextWithToast(getShareUrl(), 'Đã sao chép link gửi khách!');
+        });
+
+        $('copy-admin-link-btn').addEventListener('click', () => {
+          copyTextWithToast(getAdminUrl(), 'Đã sao chép link Quản trị (chỉ dành cho bạn)!');
+        });
+
+        function fallbackCopy(text, okMsg) {
+          const ta = document.createElement('textarea');
+          ta.value = text;
+          document.body.appendChild(ta);
+          ta.select();
+          try { document.execCommand('copy'); showToast(okMsg || 'Đã sao chép đường link!', 'ok'); }
+          catch (e) { showToast('Hãy copy thủ công trong ô link phía trên', 'error'); }
+          ta.remove();
+        }
+
+        $('preview-lock-btn').addEventListener('click', () => {
+          if (!state.security.privateMode || !state.security.accessKey.trim()) {
+            showToast('Hãy bật Khóa riêng tư và nhập mã trước', 'error');
+            return;
+          }
+          try { sessionStorage.removeItem(SESSION_UNLOCK_KEY); } catch (e) {}
+          closeAdminDrawer();
+          isUnlocked = false;
+          renderGate();
+          $('lock-owner-wrap').classList.add('hidden');
+          showToast('Đây là màn khóa khách thấy · Nhấn Ctrl/Cmd+Shift+A để mở lại Quản trị');
+        });
+
+        $('right-click-toggle').addEventListener('change', (e) => {
+          state.security.disableRightClick = e.target.checked;
+          persistState();
+        });
+
+        $('admin-pin-input').addEventListener('input', (e) => {
+          state.security.adminPin = e.target.value;
+          persistState();
+        });
+
+        // Gentle right-click protection on portfolio images only
+        document.addEventListener('contextmenu', (e) => {
+          if (state.security.disableRightClick && e.target.tagName === 'IMG' && !e.target.closest('.admin-drawer')) {
+            e.preventDefault();
+          }
+        });
+
+        // Export & Backup
+        $('export-html-btn').addEventListener('click', exportUpdatedHtml);
+        $('foot-export-btn').addEventListener('click', exportUpdatedHtml);
+        $('export-json-btn').addEventListener('click', exportBackupJson);
+        $('import-json-btn').addEventListener('click', () => $('import-json-input').click());
+        $('import-json-input').addEventListener('change', (e) => importBackupJson(e.target.files[0]));
+
+        $('discard-draft-btn').addEventListener('click', async () => {
+          const ok = await openConfirm('Quay về dữ liệu file gốc?', 'Mọi chỉnh sửa chưa xuất file trên trình duyệt này sẽ bị hủy bỏ.', 'Khôi phục', true);
+          if (!ok) return;
+          try { localStorage.removeItem(STORAGE_KEY); } catch (e) {}
+          storageQuotaExceeded = false;
+          state = deepClone(seedData);
+          hasLocalDraft = false;
+          renderAdminAll();
+          renderPortfolio();
+          showToast('Đã khôi phục theo file gốc', 'ok');
+        });
+
+        // Modal controls
+        $('modal-cancel').addEventListener('click', () => closeModal(false));
+        $('modal-confirm').addEventListener('click', () => {
+          if (modalMode === 'pin') {
+            const inp = $('modal-input').value.trim();
+            if (inp === $('modal-confirm').dataset.expected) {
+              closeModal(true);
+            } else {
+              $('modal-error').textContent = 'Mật khẩu quản trị không đúng.';
+            }
+          } else {
+            closeModal(true);
+          }
+        });
+        $('modal-input').addEventListener('keydown', (e) => {
+          if (e.key === 'Enter') $('modal-confirm').click();
+        });
+        $('modal-root').addEventListener('click', (e) => {
+          if (e.target === $('modal-root')) closeModal(false);
+        });
+      }
+
+      /* ---------- Init ---------- */
+      document.addEventListener('DOMContentLoaded', () => {
+        // Snapshot the pristine HTML before any dynamic rendering occurs
+        RAW_PAGE_HTML = '<!DOCTYPE html>\n' + document.documentElement.outerHTML;
+        loadInitialState();
+        const { wantAdmin } = checkInitialAccess();
+        bindEvents();
+        renderGate();
+        if (isUnlocked) renderPortfolio();
+        if (wantAdmin) {
+          setTimeout(() => requestOpenAdmin(), 80);
+        }
+      });
+    })();
+  </script>
+</body>
+</html>
